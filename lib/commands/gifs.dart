@@ -45,3 +45,14 @@ final dipping = ChatCommand(
     await context.respond(MessageBuilder(content: gif));
   },
 ); //dipping command
+
+final carter = ChatCommand(
+  'goon',
+  'doeshegoon gif',
+  aliases: ["doeshegoon", "cartergoon", "carterdoeshegoon", "cartergayboy"],
+  (ChatContext context) async {
+    var gif =
+        "https://media.discordapp.net/attachments/1373406778766790757/1569480109583499324/copy_3A5935A9-67DF-4B76-88FA-A8A81024F6C4.gif?ex=6b11ee41&is=6b109cc1&hm=813e06baddf7a6c864391011787f68128638466ede428ea84a15796e1fcd4878";
+    await context.respond(MessageBuilder(content: gif));
+  },
+); //carter command

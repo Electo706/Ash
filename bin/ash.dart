@@ -49,6 +49,7 @@ void main() async {
   commands.addCommand(lookup);
   commands.addCommand(lockdown);
   commands.addCommand(dipping);
+  commands.addCommand(carter);
 
   commands.onCommandError.listen((error) async {
     if (error is CheckFailedException && error.failed.name == 'Lockdown') {
