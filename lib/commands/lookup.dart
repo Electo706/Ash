@@ -3,11 +3,21 @@ import 'package:nyxx_commands/nyxx_commands.dart';
 
 import 'package:ash__dart/ai/ai_service.dart';
 import 'package:ash__dart/ai/search_service.dart';
+import 'package:ash__dart/lockdown_service.dart';
+import 'package:ash__dart/token.dart';
 
 final lookup = ChatCommand(
   'lookup',
   'Search the internet and summarize the results',
   (ChatContext context, String query) async {
+    if (LockdownService.aiEnabled &&
+        context.user.id != Snowflake(getOwnerId())) {
+      await context.respond(
+        MessageBuilder(content: 'AI commands are currently locked down.'),
+      );
+      return;
+    }
+
     if (query.length > 300) {
       await context.respond(
         MessageBuilder(content: 'Keep your search under 300 characters.'),
@@ -24,11 +34,11 @@ final lookup = ChatCommand(
       final results = await SearchService.search(query);
       print('LOOKUP QUERY: $query');
       for (final result in results) {
-  			print('TITLE: ${result.title}');
-  			print('URL: ${result.url}');
-  			print('CONTENT: ${result.content}');
- 			 print('--------------------');
-			}
+        print('TITLE: ${result.title}');
+        print('URL: ${result.url}');
+        print('CONTENT: ${result.content}');
+        print('--------------------');
+      }
 
       if (results.isEmpty) {
         await context.respond(

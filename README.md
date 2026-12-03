@@ -29,11 +29,15 @@ sudo rm /var/lib/ash/restart-count
 sudo systemctl start ash.service
 ```
 
-## Update command
+## Admin commands
 
-The bot owner can run `update` to fast-forward Ash from `origin/main`, update
-the system Dart package through APT, run `dart pub get` and `dart pub upgrade`,
-and restart the service. `pub upgrade` can change `pubspec.lock`.
+The bot owner can run `restart` to restart `ash.service` without updating Ash.
+Use `ai-lockdown on`, `ai-lockdown off`, or `ai-lockdown status` to disable or
+re-enable the `ai` and `lookup` commands; the owner can still use them while
+AI lockdown is enabled.
+The bot owner can run `update` to fast-forward Ash from `origin/main`, update the
+system Dart package through APT, run `dart pub get` and `dart pub upgrade`, and
+restart the service. `pub upgrade` can change `pubspec.lock`.
 
 Use `update force` to skip the clean-working-tree check. It still uses a
 fast-forward-only Git pull; it does not run `git clean` or reset the repository.
@@ -43,3 +47,8 @@ working-tree change left by its own `pub upgrade`.
 
 The service account must be able to run the required APT commands and restart
 `ash.service` with non-interactive `sudo` (`sudo -n`).
+
+## Message cooldown
+
+Each user can trigger a command or mention response once every five seconds.
+Messages during that cooldown are ignored, not queued.

@@ -3,12 +3,15 @@ import 'package:ash__dart/commands/gifs.dart';
 import 'package:ash__dart/commands/ping.dart';
 import 'package:ash__dart/admin-commands/prefix.dart';
 import 'package:ash__dart/admin-commands/shutdown.dart';
+import 'package:ash__dart/admin-commands/restart.dart';
+import 'package:ash__dart/admin-commands/ai-lockdown.dart';
 import 'package:ash__dart/admin-commands/update.dart';
 import 'package:ash__dart/commands/status.dart';
 import 'package:ash__dart/commands/ai.dart';
 import 'package:ash__dart/commands/lookup.dart';
 import 'package:ash__dart/lockdown_service.dart';
 import 'package:ash__dart/admin-commands/lockdown.dart';
+import 'package:ash__dart/response_cooldown.dart';
 
 import 'package:nyxx/nyxx.dart';
 import 'package:nyxx_commands/nyxx_commands.dart';
@@ -35,11 +38,19 @@ void main() async {
       return context.user.id == Snowflake(getOwnerId());
     }, name: 'Lockdown'),
   );
+  commands.check(
+    Check(
+      (context) => ResponseCooldown.tryAccept(context.user.id.toString()),
+      name: 'ResponseCooldown',
+    ),
+  );
   commands.addCommand(ping);
   commands.addCommand(albuquerquenewmexico);
   commands.addCommand(prefix);
   //  commands.addCommand(scoreboard);
   commands.addCommand(kys);
+  commands.addCommand(restart);
+  commands.addCommand(aiLockdown);
   commands.addCommand(dih);
   commands.addCommand(peak);
   commands.addCommand(bootyshake);
@@ -52,7 +63,9 @@ void main() async {
   commands.addCommand(carter);
 
   commands.onCommandError.listen((error) async {
-    if (error is CheckFailedException && error.failed.name == 'Lockdown') {
+    if (error is CheckFailedException &&
+        (error.failed.name == 'Lockdown' ||
+            error.failed.name == 'ResponseCooldown')) {
       return;
     }
   });
@@ -80,6 +93,10 @@ void main() async {
     );
 
     if (wasMentioned) {
+      if (!ResponseCooldown.tryAccept(event.message.author.id.toString())) {
+        return;
+      }
+
       await event.message.channel.sendMessage(
         MessageBuilder(
           content: "Wsg Shawty 😏",
