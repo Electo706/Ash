@@ -28,3 +28,18 @@ sudo systemctl stop ash.service
 sudo rm /var/lib/ash/restart-count
 sudo systemctl start ash.service
 ```
+
+## Update command
+
+The bot owner can run `update` to fast-forward Ash from `origin/main`, update
+the system Dart package through APT, run `dart pub get` and `dart pub upgrade`,
+and restart the service. `pub upgrade` can change `pubspec.lock`.
+
+Use `update force` to skip the clean-working-tree check. It still uses a
+fast-forward-only Git pull; it does not run `git clean` or reset the repository.
+Untracked files are preserved, and Git will stop the pull if local changes
+conflict with incoming files. The regular update also allows a `pubspec.lock`
+working-tree change left by its own `pub upgrade`.
+
+The service account must be able to run the required APT commands and restart
+`ash.service` with non-interactive `sudo` (`sudo -n`).
