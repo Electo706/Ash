@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:ash__dart/token.dart';
 import 'package:ash__dart/commands/gifs.dart';
 import 'package:ash__dart/commands/ping.dart';
+import 'package:ash__dart/commands/todo.dart';
 import 'package:ash__dart/admin-commands/prefix.dart';
 import 'package:ash__dart/admin-commands/shutdown.dart';
 import 'package:ash__dart/admin-commands/restart.dart';
@@ -69,6 +70,7 @@ Future<void> _runBot() async {
   commands.addCommand(bootyshake);
   commands.addCommand(update);
   commands.addCommand(status);
+  commands.addCommand(todo);
   commands.addCommand(ai);
   commands.addCommand(lookup);
   commands.addCommand(lockdown);

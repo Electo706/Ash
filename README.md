@@ -37,6 +37,9 @@ count and stack trace. The count is stored in `/var/lib/ash/crash-count`.
 The bot owner can run `restart` to restart `ash.service` without updating Ash.
 The owner-only `crash-test` command sends a simulated crash DM and exits so
 systemd restarts Ash.
+Use `todo add "task description"`, `todo list`, `todo complete <number|all>`,
+and `todo remove <number>` to manage a personal persistent to-do list. On
+systemd, lists are stored in `/var/lib/ash/todos.json`.
 Use `ai-lockdown on`, `ai-lockdown off`, or `ai-lockdown status` to disable or
 re-enable the `ai` and `lookup` commands; the owner can still use them while
 AI lockdown is enabled.
