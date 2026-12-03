@@ -29,9 +29,14 @@ sudo rm /var/lib/ash/restart-count
 sudo systemctl start ash.service
 ```
 
+Uncaught Dart errors are sent to the bot owner by DM with a persistent crash
+count and stack trace. The count is stored in `/var/lib/ash/crash-count`.
+
 ## Admin commands
 
 The bot owner can run `restart` to restart `ash.service` without updating Ash.
+The owner-only `crash-test` command sends a simulated crash DM and exits so
+systemd restarts Ash.
 Use `ai-lockdown on`, `ai-lockdown off`, or `ai-lockdown status` to disable or
 re-enable the `ai` and `lookup` commands; the owner can still use them while
 AI lockdown is enabled.
